@@ -1,0 +1,2 @@
+[project]
+dependencies = ["crewai>=1.15"]

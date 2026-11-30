@@ -1,0 +1,10 @@
+gather:
+  description: Collect the facts needed for {topic}. Return bullets with a source for each.
+  expected_output: Bullets with sources, under 500 words.
+  agent: fetcher
+
+write:
+  description: Write the deliverable for {topic} from the gathered notes only.
+  expected_output: A short report.
+  agent: writer
+  context: [gather]

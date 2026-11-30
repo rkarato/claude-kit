@@ -1,0 +1,22 @@
+# Every agent pins a tier. ${TIER_*} values come from claude-kit's dist/crewai.env
+# (rendered from config/agent-policy.yaml). Never leave llm: out: CrewAI's default is an OpenAI model.
+fetcher:
+  role: Source fetcher
+  goal: Collect the raw facts the task needs, with a source for each
+  backstory: Reads pages and files and returns short cited notes.
+  llm: ${TIER_CHEAP}
+  max_iter: 5
+
+writer:
+  role: Analyst and writer
+  goal: Turn the notes into the deliverable
+  backstory: Writes clearly from the notes only; says when something is missing.
+  llm: ${TIER_DEFAULT}
+  max_iter: 8
+
+reviewer:
+  role: Final reviewer
+  goal: Check the deliverable for errors and unsupported claims
+  backstory: Used only for decisions with money, legal or tax impact.
+  llm: ${TIER_JUDGMENT}
+  max_iter: 3

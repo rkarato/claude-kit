@@ -1,0 +1,6 @@
+fetcher:
+  role: x
+  llm: ${TIER_CHEAP}
+writer:
+  role: y
+  llm: ${TIER_DEFAULT}

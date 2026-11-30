@@ -1,0 +1,5 @@
+a:
+  role: x
+  llm: ${TIER_CHEAP}
+b:
+  role: y

@@ -1,0 +1,13 @@
+[project]
+name = "crew-template"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Pinned below 1.16: 1.15.x changed the default model to an OpenAI one and removed the
+# 1.15.29 executor. Read the changelog before raising the pin, then run `claude-kit lint-crews`.
+dependencies = ["crewai>=1.15,<1.16", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
