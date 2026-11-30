@@ -6,6 +6,7 @@ Pick the cheapest tier that can do the job. Delegate by tier:
 - **cheap** (haiku, effort low): fetch, search, summarize, format, classify, translate
 - **default** (sonnet, effort medium): code, research, analysis
 - **judgment** (opus, effort medium): plan, review_external
+- **frontier** (claude-fable-5-2, effort high): -
 
 ## Subagents
 Send reading, searching and fetching to a subagent so the main context stays small.

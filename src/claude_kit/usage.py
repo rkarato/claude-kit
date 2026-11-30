@@ -107,12 +107,15 @@ def summary(rows: list[Row]) -> str:
         cache_read += r.tokens["cache_read_input_tokens"]
         total_in += r.tokens["input_tokens"] + r.tokens["cache_creation_input_tokens"] + r.tokens["cache_read_input_tokens"]
     total = sum(v[2] for v in by_model.values())
+    unpriced = sorted(m for m, v in by_model.items() if v[2] == 0 and (v[0] or v[1]))
     lines = ["| Model | Input tokens (all) | Output tokens | Est. USD at API prices | Share |", "| --- | --- | --- | --- | --- |"]
     for model, (i, o, usd) in sorted(by_model.items(), key=lambda kv: -kv[1][2]):
         share = f"{usd / total:.0%}" if total else "-"
         lines.append(f"| {model} | {int(i):,} | {int(o):,} | {usd:.2f} | {share} |")
     lines.append("")
     lines.append(f"Cache hit share of input: {cache_read / total_in:.0%}" if total_in else "No input tokens found.")
+    if unpriced:
+        lines.append(f"Not priced (add to the policy tiers): {', '.join(unpriced)}")
     lines.append("")
     lines.append("Top projects by estimated cost:")
     for proj, usd in sorted(by_project.items(), key=lambda kv: -kv[1])[:5]:

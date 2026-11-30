@@ -15,7 +15,7 @@ def policy():
 
 
 def test_policy_loads_and_validates(policy):
-    assert set(policy["tiers"]) == {"cheap", "default", "judgment"}
+    assert set(policy["tiers"]) == {"cheap", "default", "judgment", "frontier"}
 
 
 def test_env_expansion_default(policy, monkeypatch):

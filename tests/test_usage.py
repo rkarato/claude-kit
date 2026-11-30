@@ -47,3 +47,16 @@ def test_cli_usage(tmp_path, capsys):
     assert out.read_text().startswith("day,project,model")
     assert "Top projects" in capsys.readouterr().out
     assert main(["usage", "--root", str(tmp_path / "missing")]) == 2
+
+
+def test_unpriced_models_are_flagged():
+    rows = usage.aggregate(load_policy(), [("p", {"type": "assistant", "timestamp": "2026-11-29T00:00:00Z",
+        "message": {"id": "x", "model": "claude-future-9", "usage": {"input_tokens": 10, "output_tokens": 1}}})])
+    assert "Not priced (add to the policy tiers): claude-future-9" in usage.summary(rows)
+
+
+def test_fable_is_priced():
+    p = load_policy()
+    rows = usage.aggregate(p, [("p", {"type": "assistant", "timestamp": "2026-11-29T00:00:00Z",
+        "message": {"id": "y", "model": "claude-fable-5-2", "usage": {"input_tokens": 1_000_000, "output_tokens": 0}}})])
+    assert rows[0].usd == pytest.approx(8.0)
