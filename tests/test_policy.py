@@ -60,8 +60,11 @@ def test_no_model_ids_outside_policy():
     pat = re.compile(r"claude-(haiku|sonnet|opus|fable)-\d")
     allowed = {ROOT / "config" / "agent-policy.yaml"}
     offenders = []
-    for p in ROOT.rglob("*"):
-        if not p.is_file() or p in allowed or p.suffix in {".pyc"}:
+    import subprocess
+    tracked = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    for p in (ROOT / t for t in tracked):  # ignored files such as usage.csv are not checked
+        if not p.is_file() or p in allowed:
             continue
         rel = p.relative_to(ROOT).parts
         if rel[0] in {"dist", "tests", ".git", ".venv"} or ".pytest_cache" in rel:

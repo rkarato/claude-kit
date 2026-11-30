@@ -41,7 +41,16 @@ Then merge `dist/claude/settings.fragment.json` into `~/.claude/settings.json` (
 ## Roadmap
 
 - [x] M0 usage report · M1 policy + render · M2 subagent roster · M3 skills + global rules
-- [ ] M4 read-only Obsidian MCP + weekly consolidation
+- [x] M4 read-only Obsidian MCP + weekly consolidation skill
 - [ ] M5 hooks: block destructive/outbound actions, token log, statusline
 - [ ] M6 CrewAI Flow template with tiers, caching, Batch API
 - [ ] M7 `schedules.yaml` runner with per-job caps
+
+## M4: Obsidian vault (read-only)
+
+```bash
+uv pip install -e '.[dev,vault]'
+claude mcp add -s user vault -- ~/dev/claude-kit/.venv/bin/claude-kit-vault
+```
+
+Tools: `vault_overview`, `vault_search`, `vault_read`, `vault_recent`, `vault_backlinks`. No write tools. The vault path is `memory.vault_path` in the policy; override with `VAULT_PATH=...` in the `claude mcp add -e` flag. The `vault-consolidate` skill makes a weekly digest on Haiku and only offers to save it as a new note in `00 Inbox`.

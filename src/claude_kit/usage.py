@@ -30,8 +30,10 @@ class Row:
 
 
 def iter_entries(root: Path) -> Iterable[tuple[str, dict[str, Any]]]:
-    for path in sorted(root.glob("*/*.jsonl")):
-        project = path.parent.name
+    # main sessions: <project>/<session>.jsonl; subagents: <project>/<session>/subagents/*.jsonl
+    paths = sorted(set(root.glob("*/*.jsonl")) | set(root.glob("*/*/subagents/*.jsonl")))
+    for path in paths:
+        project = path.relative_to(root).parts[0]
         with path.open(encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 line = line.strip()

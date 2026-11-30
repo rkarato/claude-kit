@@ -7,9 +7,11 @@ dependencies = ["pyyaml>=6.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+vault = ["mcp>=2.3,<3"]
 
 [project.scripts]
 claude-kit = "claude_kit.cli:main"
+claude-kit-vault = "claude_kit.vault_mcp:main"
 
 [build-system]
 requires = ["hatchling"]

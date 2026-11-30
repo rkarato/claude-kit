@@ -15,7 +15,7 @@ def rows():
 
 
 def test_dedupes_and_skips_synthetic(rows):
-    assert sum(r.messages for r in rows) == 3
+    assert sum(r.messages for r in rows) == 4
     assert {r.model for r in rows} == {"claude-opus-5-5", "claude-haiku-5-5", "claude-sonnet-5-5"}
 
 
@@ -24,7 +24,8 @@ def test_costs(rows):
     # opus: 1000*4 + 500*20 + 2000*5 = 24000 -> $0.024
     assert by["claude-opus-5-5"] == pytest.approx(0.024)
     # haiku: 100000*0.10 + 10000*0.50 = 15000 -> $0.015
-    assert by["claude-haiku-5-5"] == pytest.approx(0.015)
+    assert sum(r.usd for r in rows if r.model == "claude-haiku-5-5") == pytest.approx(0.115)
+    # haiku also includes the proj-b subagent transcript: +1e6*0.10 = $0.10
     # sonnet: 1000*10 + 1e6*0.10 = 110000 -> $0.11
     assert by["claude-sonnet-5-5"] == pytest.approx(0.11)
 
@@ -36,9 +37,9 @@ def test_since_filter():
 
 def test_summary_and_csv(rows):
     s = usage.summary(rows)
-    assert s.splitlines()[2].startswith("| claude-sonnet-5-5")
+    assert s.splitlines()[2].startswith("| claude-haiku-5-5")
     assert "Cache hit share of input" in s
-    assert usage.to_csv(rows).count("\n") == 4
+    assert usage.to_csv(rows).count("\n") == 5
 
 
 def test_cli_usage(tmp_path, capsys):
@@ -60,3 +61,8 @@ def test_fable_is_priced():
     rows = usage.aggregate(p, [("p", {"type": "assistant", "timestamp": "2026-11-29T00:00:00Z",
         "message": {"id": "y", "model": "claude-fable-5-2", "usage": {"input_tokens": 1_000_000, "output_tokens": 0}}})])
     assert rows[0].usd == pytest.approx(8.0)
+
+
+def test_subagent_transcripts_count_toward_their_project(rows):
+    sub = [r for r in rows if r.project == "proj-b" and r.model == "claude-haiku-5-5"]
+    assert len(sub) == 1 and sub[0].tokens["input_tokens"] == 1_000_000
