@@ -44,7 +44,7 @@ Then merge `dist/claude/settings.fragment.json` into `~/.claude/settings.json` (
 - [x] M4 read-only Obsidian MCP + weekly consolidation skill
 - [ ] M5 hooks: block destructive/outbound actions, token log, statusline
 - [ ] M6 CrewAI Flow template with tiers, caching, Batch API
-- [ ] M7 `schedules.yaml` runner with per-job caps
+- [ ] M7 `schedules.yaml` runner with per-job caps (started: `config/schedules.yaml`, job `ai-radar`)
 
 ## M4: Obsidian vault (read-only)
 

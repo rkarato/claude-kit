@@ -1,0 +1,26 @@
+# Scheduled jobs (M7). Each job runs as a fresh Claude cloud session from a
+# claude.ai scheduled task; the task prompt points at the job's prompt file.
+# Tiers refer to config/agent-policy.yaml.
+version: 1
+
+jobs:
+  ai-radar:
+    description: Biweekly learning card on the latest AI developer releases, with advice for this stack.
+    prompt_file: jobs/ai-radar/PROMPT.md
+    cadence: biweekly            # claude.ai scheduled task: 1st and 15th of each month, 07:22 SAST
+    timezone: Africa/Johannesburg
+    lookback_days: 15
+    tiers:
+      gather: cheap              # Haiku scouts do every web search and page read
+      write: default             # Sonnet writes the card and the advice
+    max_scouts: 3
+    usd_cap: ${JOB_USD_CAP:-0.50}
+    deliver:
+      channel: gmail
+      mode: ${AI_RADAR_DELIVERY:-send}     # send | draft
+      to: [rkarato@gmail.com]
+      subject_prefix: "AI Radar"
+    archive_dir: jobs/ai-radar/editions   # one markdown file per edition, committed
+    sources:
+      vendors: [Anthropic, OpenAI, Google, Meta, Mistral, xAI, DeepSeek, Qwen]
+      frameworks: [CrewAI, LangGraph, OpenAI Agents SDK, Claude Agent SDK, MCP, Google ADK, Microsoft Agent Framework]
