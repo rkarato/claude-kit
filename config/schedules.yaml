@@ -7,7 +7,7 @@ jobs:
   ai-radar:
     description: Biweekly learning card on the latest AI developer releases, with advice for this stack.
     prompt_file: jobs/ai-radar/PROMPT.md
-    cadence: biweekly            # claude.ai scheduled task: 1st and 15th of each month, 07:22 SAST
+    cadence: biweekly            # claude.ai scheduled task: 14th and 28th of each month, 07:22 SAST
     timezone: Africa/Johannesburg
     lookback_days: 15
     tiers:
