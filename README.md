@@ -13,7 +13,7 @@ Plan: "Claude-wide agentic setup and token plan" (Claude Doc, 2026-11-30). This 
 | `templates/CLAUDE.md.tmpl` | Global rules, filled from the policy |
 | `dist/` | Generated files (committed so diffs are reviewable). Do not edit by hand. |
 | `src/claude_kit/` | `render`, `check`, `usage` commands |
-| `install.sh` | Copies subagents and skills into `~/.claude` with a backup |
+| `install.sh` | Copies subagents and skills into `~/.claude` with a backup; with `INSTALL_CLAUDE_MD=1` adds `claude-kit-rules.md` and an `@claude-kit-rules.md` import line, never replacing your CLAUDE.md |
 
 ## Use
 
@@ -22,7 +22,7 @@ uv venv && uv pip install -e '.[dev]'
 uv run pytest                          # regression tests
 uv run claude-kit usage --since 2026-11-23 --csv usage.csv   # M0 baseline from ~/.claude/projects
 ./install.sh                           # subagents + skills into ~/.claude (backs up first)
-INSTALL_CLAUDE_MD=1 ./install.sh       # also install the global CLAUDE.md rules
+INSTALL_CLAUDE_MD=1 ./install.sh       # also add kit rules, imported from your existing CLAUDE.md
 ```
 
 Then merge `dist/claude/settings.fragment.json` into `~/.claude/settings.json` (sets the default session model to Sonnet).

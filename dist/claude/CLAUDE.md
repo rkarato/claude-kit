@@ -13,7 +13,7 @@ Send reading, searching and fetching to a subagent so the main context stays sma
 - `scout` (haiku): Web and file research. Use for any web search, page fetch or long read. Returns a summary under 500 words with a source URL or path for every point.
 - `librarian` (haiku): Searches the Obsidian vault, project memory and docs folders for prior decisions and notes. Use before asking the user something that may already be written down.
 - `builder` (sonnet): Implements code changes with tests: scaffolds, refactors, scripts, CrewAI crews. Use for any task that edits code.
-- `analyst` (sonnet): Finance and business analysis on files already gathered: reconciliations, variance, cost studies.
+- `analyst` (opus): Money, legal and tax judgment on files already gathered: reconciliations, variance, cost and tax studies. Runs on Opus; use builder or a script for mechanical number crunching.
 - `reviewer` (opus): Final review of plans, code diffs or documents before they go to partners or production. Use sparingly; it runs on the most expensive model.
 Subagents return at most 500 words.
 
